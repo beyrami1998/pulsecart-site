@@ -1,0 +1,8 @@
+{
+  "name": "pulsecart-site",
+  "version": "1.0.0",
+  "description": "PulseCart Pro landing page and license API",
+  "scripts": {
+    "start": "node -e \"console.log('Deploy to Vercel or serve public/')\""
+  }
+}

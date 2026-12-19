@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseCart — Telegram Order Alerts &amp; Cart Recovery for WooCommerce</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">⚡ PulseCart</div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#pricing" class="btn-sm">Get Pro</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="pill">Built for WooCommerce 7.0+ • HPOS Ready</div>
+        <h1>Never miss a WooCommerce order or abandoned cart again.</h1>
+        <p class="sub">
+          Get instant Telegram alerts for every order, track abandoned checkouts in real time, and automatically win back lost customers with single-use discount coupons.
+        </p>
+        <div class="hero-actions">
+          <a href="#pricing" class="btn-primary">Upgrade to Pro — $39/year</a>
+          <a href="#features" class="btn-secondary">See How It Works</a>
+        </div>
+        <div class="trust-row">
+          <span>✓ 2-Minute Setup</span>
+          <span>✓ Zero Bloat (No Slow Dashboards)</span>
+          <span>✓ Recover 1 Cart = Pays for Itself</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <h2>Why store owners switch to PulseCart</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="icon">🛒</div>
+            <h3>Instant Telegram Order Alerts</h3>
+            <p>Get order #, customer name, payment method, and line items in Telegram within seconds of checkout.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📧</div>
+            <h3>Auto Cart Recovery + Coupons</h3>
+            <p>Pro automatically emails shoppers who abandon checkout with a unique, time-limited discount code.</p>
+          </div>
+          <div class="card">
+            <div class="icon">📊</div>
+            <h3>Daily Sales Digest</h3>
+            <p>Receive a clean 24-hour revenue summary, top-selling product, and recovered cart count every evening.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="pricing">
+      <div class="container">
+        <h2>Simple, transparent pricing</h2>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="tier">Free</div>
+            <div class="price">$0</div>
+            <p class="muted">Available on WordPress.org</p>
+            <ul>
+              <li>✓ Instant Telegram New Order Alerts</li>
+              <li>✓ Order Status &amp; Low Stock Alerts</li>
+              <li>✓ Abandoned Cart Capture &amp; Table</li>
+              <li>✓ HPOS Compatible</li>
+            </ul>
+            <a href="https://wordpress.org/plugins/" target="_blank" rel="noopener" class="btn-secondary full">Get Free Plugin</a>
+          </div>
+
+          <div class="price-card featured">
+            <div class="badge">MOST POPULAR</div>
+            <div class="tier">PulseCart Pro</div>
+            <div class="price">$39 <span>/ year</span></div>
+            <p class="muted">All Free features, plus automated revenue recovery</p>
+            <ul>
+              <li>✓ Automated Cart Recovery Emails</li>
+              <li>✓ Auto-Generated Single-Use Woo Coupons</li>
+              <li>✓ Daily Telegram Sales &amp; Revenue Digest</li>
+              <li>✓ Multi-Admin Fulfillment Routing</li>
+              <li>✓ Priority Email &amp; Telegram Support</li>
+            </ul>
+            <button type="button" id="openCheckoutBtn" class="btn-primary full">Get PulseCart Pro — $39/yr</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="checkoutModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Get PulseCart Pro ($39/year)</h3>
+        <button type="button" id="closeModalBtn" class="close-btn">✕</button>
+      </div>
+      <div id="externalCheckoutBox" class="hidden" style="margin-bottom:14px;">
+        <a id="externalCheckoutLink" href="#" target="_blank" rel="noopener" class="btn-primary full">💳 Pay with Card / PayPal</a>
+        <div class="divider">or pay with Crypto (USDT / TON)</div>
+      </div>
+      <div id="cryptoInfo" class="crypto-box hidden"></div>
+      <form id="orderForm">
+        <label>Your Email (for License Key &amp; Pro ZIP)</label>
+        <input type="email" id="buyerEmail" required placeholder="you@yourstore.com" />
+        <label>Transaction Hash / Reference (if paying via Crypto)</label>
+        <input type="text" id="txHash" placeholder="Optional — paste tx hash or Telegram handle" />
+        <button type="submit" class="btn-primary full">Request Pro License</button>
+      </form>
+      <p id="orderResult" class="result-msg"></p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 PulseCart for WooCommerce. Built for fast stores.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var modal = document.getElementById("checkoutModal");
+      var openBtn = document.getElementById("openCheckoutBtn");
+      var closeBtn = document.getElementById("closeModalBtn");
+      var form = document.getElementById("orderForm");
+      var resultEl = document.getElementById("orderResult");
+      var cfg = {};
+
+      fetch("/api/config")
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          cfg = d || {};
+          if (cfg.checkoutUrl) {
+            document.getElementById("externalCheckoutLink").href = cfg.checkoutUrl;
+            document.getElementById("externalCheckoutBox").classList.remove("hidden");
+          }
+          var parts = [];
+          if (cfg.usdtAddress) parts.push("<div><strong>USDT (TRC20):</strong> <code>" + cfg.usdtAddress + "</code></div>");
+          if (cfg.tonAddress) parts.push("<div><strong>TON:</strong> <code>" + cfg.tonAddress + "</code></div>");
+          if (parts.length) {
+            var box = document.getElementById("cryptoInfo");
+            box.innerHTML = parts.join("");
+            box.classList.remove("hidden");
+          }
+        })
+        .catch(function () {});
+
+      openBtn.addEventListener("click", function () { modal.classList.remove("hidden"); });
+      closeBtn.addEventListener("click", function () { modal.classList.add("hidden"); });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        resultEl.textContent = "Submitting...";
+        fetch("/api/order-request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: document.getElementById("buyerEmail").value.trim(),
+            txHash: document.getElementById("txHash").value.trim(),
+            method: cfg.checkoutUrl ? "card_or_crypto" : "crypto_or_manual"
+          })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            resultEl.textContent = d.ok ? (d.message + " (Order: " + d.orderId + ")") : (d.error || "Error");
+            if (d.ok) form.reset();
+          })
+          .catch(function () { resultEl.textContent = "Network error, please try again."; });
+      });
+    })();
+  </script>
+</body>
+</html>
