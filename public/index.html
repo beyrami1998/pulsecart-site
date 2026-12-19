@@ -144,7 +144,7 @@
           }
           var parts = [];
           if (cfg.usdtAddress) parts.push("<div><strong>USDT (TRC20):</strong> <code>" + cfg.usdtAddress + "</code></div>");
-          if (cfg.tonAddress) parts.push("<div><strong>TON:</strong> <code>" + cfg.tonAddress + "</code></div>");
+          if (cfg.tonAddress) parts.push("<div><strong>TON / GRAM:</strong> <code>" + cfg.tonAddress + "</code></div>");
           if (parts.length) {
             var box = document.getElementById("cryptoInfo");
             box.innerHTML = parts.join("");
