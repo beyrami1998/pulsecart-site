@@ -12,7 +12,9 @@
       <div class="brand">⚡ PulseCart</div>
       <div class="nav-links">
         <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
+        <a href="#tonpay">TonPay</a>
+        <a href="#devtools">DevTools</a>
+        <a href="#figma">Figma</a>
         <a href="#pricing" class="btn-sm">Get Pro</a>
       </div>
     </div>
@@ -90,7 +92,28 @@
               <li>✓ Multi-Admin Fulfillment Routing</li>
               <li>✓ Priority Email &amp; Telegram Support</li>
             </ul>
-            <button type="button" id="openCheckoutBtn" class="btn-primary full" data-product="PulseCart Pro ($39/yr)" data-payhip="https://payhip.com/b/omJcK">Get PulseCart Pro — $39/yr</button>
+            <button type="button" id="openCheckoutBtn" class="btn-primary full" data-product="PulseCart Pro ($39/yr)" data-product-id="pulsecart" data-price="39" data-payhip="https://payhip.com/b/omJcK">Get PulseCart Pro — $39/yr</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt" id="tonpay">
+      <div class="container">
+        <h2>TonPay — Direct Crypto Payments for WooCommerce</h2>
+        <div class="pricing-grid" style="max-width:440px;">
+          <div class="price-card featured">
+            <div class="badge">0% FEES • NO KYC</div>
+            <div class="tier">TonPay Pro</div>
+            <div class="price">$29 <span>lifetime</span></div>
+            <p class="muted">Direct TON &amp; USDT (TRC20) WooCommerce Gateway</p>
+            <ul>
+              <li>✓ Direct USDT (TRC20) Auto-Verification</li>
+              <li>✓ Auto Crypto Checkout Discount (%)</li>
+              <li>✓ Instant Telegram Payment Alerts</li>
+              <li>✓ Instant License Key (TON-PRO-XXXX-XXXX)</li>
+            </ul>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="TonPay Pro ($29)" data-product-id="tonpay" data-price="29">Get TonPay Pro — $29</button>
           </div>
         </div>
       </div>
@@ -109,7 +132,7 @@
               <li>✓ Git Pre-Commit Secret Blocker</li>
               <li>✓ Instant License Key (EG-PRO-XXXX-XXXX)</li>
             </ul>
-            <button type="button" class="btn-primary full buy-pro-btn" data-product="EnvGuard Pro ($19)" data-payhip="https://payhip.com/b/BuGDp">Get EnvGuard Pro — $19</button>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="EnvGuard Pro ($19)" data-product-id="envguard" data-price="19" data-payhip="https://payhip.com/b/BuGDp">Get EnvGuard Pro — $19</button>
           </div>
 
           <div class="price-card">
@@ -121,7 +144,31 @@
               <li>✓ Stateful CRUD (POST / PUT / DELETE)</li>
               <li>✓ Network Latency Simulation</li>
             </ul>
-            <button type="button" class="btn-primary full buy-pro-btn" data-product="MockPulse Pro ($19)" data-payhip="https://payhip.com/b/I2sOc">Get MockPulse Pro — $19</button>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="MockPulse Pro ($19)" data-product-id="mockpulse" data-price="19" data-payhip="https://payhip.com/b/I2sOc">Get MockPulse Pro — $19</button>
+          </div>
+
+          <div class="price-card">
+            <div class="tier">ContextPack AI Pro</div>
+            <div class="price">$19 <span>lifetime</span></div>
+            <p class="muted">Pack Files &amp; Tokens for Cursor / Claude</p>
+            <ul>
+              <li>✓ Pack Git Diff with Token Count</li>
+              <li>✓ Auto Secret Redaction</li>
+              <li>✓ Instant License Key (CP-PRO-XXXX-XXXX)</li>
+            </ul>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="ContextPack AI Pro ($19)" data-product-id="contextpack" data-price="19">Get ContextPack AI Pro — $19</button>
+          </div>
+
+          <div class="price-card">
+            <div class="tier">LocalePulse Pro</div>
+            <div class="price">$19 <span>lifetime</span></div>
+            <p class="muted">i18n JSON Key Scanner &amp; Sync</p>
+            <ul>
+              <li>✓ Auto-Sync Missing Keys Across Locales</li>
+              <li>✓ Alphabetical Key Sorter</li>
+              <li>✓ Instant License Key (LP-PRO-XXXX-XXXX)</li>
+            </ul>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="LocalePulse Pro ($19)" data-product-id="localepulse" data-price="19">Get LocalePulse Pro — $19</button>
           </div>
         </div>
       </div>
@@ -130,7 +177,7 @@
     <section class="section alt" id="figma">
       <div class="container">
         <h2>Figma Design Tools</h2>
-        <div class="pricing-grid" style="max-width:400px;">
+        <div class="pricing-grid">
           <div class="price-card featured">
             <div class="tier">Design2Tailwind Pro</div>
             <div class="price">$19 <span>lifetime</span></div>
@@ -140,7 +187,19 @@
               <li>✓ Auto-Extracted Color &amp; Font Tokens</li>
               <li>✓ Instant License Key (FG-PRO-XXXX-XXXX)</li>
             </ul>
-            <button type="button" class="btn-primary full buy-pro-btn" data-product="Design2Tailwind Pro ($19)">Get Design2Tailwind Pro — $19</button>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="Design2Tailwind Pro ($19)" data-product-id="design2tailwind" data-price="19">Get Design2Tailwind Pro — $19</button>
+          </div>
+
+          <div class="price-card featured">
+            <div class="tier">TokenPulse Pro</div>
+            <div class="price">$19 <span>lifetime</span></div>
+            <p class="muted">Variable Lint &amp; Tailwind v4 Export</p>
+            <ul>
+              <li>✓ Unlimited 1-Click Auto-Fix &amp; Fix All</li>
+              <li>✓ Tailwind v4 @theme &amp; W3C JSON Export</li>
+              <li>✓ Instant License Key (TP-PRO-XXXX-XXXX)</li>
+            </ul>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="TokenPulse Pro ($19)" data-product-id="tokenpulse" data-price="19">Get TokenPulse Pro — $19</button>
           </div>
         </div>
       </div>
@@ -158,20 +217,36 @@
         <div class="divider">or pay with Crypto (USDT / TON)</div>
       </div>
       <div id="cryptoInfo" class="crypto-box hidden"></div>
+      <div id="cryptoInfo" class="crypto-box hidden"></div>
+      <div id="tonInstantBox" class="crypto-box" style="margin-bottom:14px;">
+        <div><strong>⚡ Instant TON Auto-Verify:</strong></div>
+        <div id="tonAmountLine" style="margin:4px 0;"></div>
+        <div>Memo: <code id="tonMemoCode"></code></div>
+        <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+          <a id="tonDeepLink" href="#" class="btn-primary" style="text-decoration:none;font-size:13px;padding:8px 12px;">Open Tonkeeper</a>
+          <button type="button" id="verifyTonBtn" class="btn-secondary" style="font-size:13px;padding:8px 12px;">Verify TON &amp; Get Key</button>
+        </div>
+      </div>
       <form id="orderForm">
-        <label>Your Email (for License Key or Card/PayPal Invoice)</label>
-        <input type="email" id="buyerEmail" required placeholder="you@yourstore.com" />
-        <label>TON / GRAM Tx Hash (or leave blank to request a Card/PayPal invoice)</label>
-        <input type="text" id="txHash" placeholder="Optional — paste tx hash or write 'PayPal / Card'" />
-        <button type="submit" class="btn-primary full">Request Pro License / Invoice</button>
+        <label>Your Email (Optional for TON, required for TRC20 / Card Invoice)</label>
+        <input type="email" id="buyerEmail" placeholder="you@yourstore.com" />
+        <label>USDT (TRC20) Tx Hash — or leave blank to request Card/PayPal invoice</label>
+        <input type="text" id="txHash" placeholder="Paste TRC20 tx hash for instant key, or write 'PayPal / Card'" />
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="verifyTrc20Btn" class="btn-primary" style="flex:1;">Verify USDT (TRC20)</button>
+          <button type="submit" class="btn-secondary" style="flex:1;">Request Email Invoice</button>
+        </div>
       </form>
+      <div id="licenseKeyBox" class="crypto-box hidden" style="margin-top:12px;border-color:#16a34a;background:#f0fdf4;">
+        <strong>🎉 Pro License Activated:</strong> <code id="issuedLicenseKey" style="font-size:15px;"></code>
+      </div>
       <p id="orderResult" class="result-msg"></p>
     </div>
   </div>
 
   <footer class="footer">
     <div class="container">
-      <p>© 2026 PulseCart for WooCommerce. Built for fast stores.</p>
+      <p>© 2026 PulseCart &amp; NexaApps. Built for fast stores &amp; developers.</p>
     </div>
   </footer>
 
@@ -183,13 +258,44 @@
       var form = document.getElementById("orderForm");
       var resultEl = document.getElementById("orderResult");
       var modalTitleEl = document.getElementById("modalProductTitle");
+      var tonMemoEl = document.getElementById("tonMemoCode");
+      var tonAmountLine = document.getElementById("tonAmountLine");
+      var tonDeepLink = document.getElementById("tonDeepLink");
+      var verifyTonBtn = document.getElementById("verifyTonBtn");
+      var verifyTrc20Btn = document.getElementById("verifyTrc20Btn");
+      var licenseKeyBox = document.getElementById("licenseKeyBox");
+      var issuedLicenseKey = document.getElementById("issuedLicenseKey");
+
       var selectedProduct = "PulseCart Pro ($39/yr)";
+      var selectedProductId = "pulsecart";
+      var selectedPriceUsd = 39;
+      var currentMemo = "";
       var cfg = {};
 
-      function openProductModal(productName) {
+      function refreshTonBox() {
+        currentMemo = "PULSE-" + Math.random().toString(36).substring(2, 7).toUpperCase();
+        tonMemoEl.textContent = currentMemo;
+        var tonAddr = cfg.tonAddress || "UQCzrVBRFj3-FarbVaX-o2_771NVYJM0P9wmvLSLjtatIyGH";
+        var tonPrice = Number(cfg.tonPriceUsd || 0);
+        if (tonPrice > 0) {
+          var tonAmt = (selectedPriceUsd / tonPrice).toFixed(3);
+          var nanotons = Math.round(Number(tonAmt) * 1e9);
+          tonAmountLine.innerHTML = "Send <strong>" + tonAmt + " TON</strong> (~$" + selectedPriceUsd + ")";
+          tonDeepLink.href = "ton://transfer/" + encodeURIComponent(tonAddr) + "?amount=" + nanotons + "&text=" + encodeURIComponent(currentMemo);
+        } else {
+          tonAmountLine.innerHTML = "Send <strong>$" + selectedPriceUsd + " in TON</strong> to wallet above";
+          tonDeepLink.href = "ton://transfer/" + encodeURIComponent(tonAddr) + "?text=" + encodeURIComponent(currentMemo);
+        }
+      }
+
+      function openProductModal(productName, productId, priceUsd) {
         selectedProduct = productName || "PulseCart Pro ($39/yr)";
+        selectedProductId = productId || "pulsecart";
+        selectedPriceUsd = Number(priceUsd || 39);
         modalTitleEl.textContent = "Get " + selectedProduct;
         resultEl.textContent = "";
+        licenseKeyBox.classList.add("hidden");
+        refreshTonBox();
         modal.classList.remove("hidden");
       }
 
@@ -209,26 +315,60 @@
         .catch(function () {});
 
       openBtn.addEventListener("click", function () {
-        openProductModal(openBtn.dataset.product);
+        openProductModal(openBtn.dataset.product, openBtn.dataset.productId, openBtn.dataset.price);
       });
       document.querySelectorAll(".buy-pro-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          openProductModal(btn.dataset.product);
+          openProductModal(btn.dataset.product, btn.dataset.productId, btn.dataset.price);
         });
       });
       closeBtn.addEventListener("click", function () { modal.classList.add("hidden"); });
 
+      function verifyCrypto(network) {
+        resultEl.textContent = "Checking blockchain...";
+        fetch("/api/verify-crypto", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            productId: selectedProductId,
+            network: network,
+            memo: currentMemo,
+            txHash: document.getElementById("txHash").value.trim(),
+            email: document.getElementById("buyerEmail").value.trim()
+          })
+        })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (d && d.verified && d.licenseKey) {
+              issuedLicenseKey.textContent = d.licenseKey;
+              licenseKeyBox.classList.remove("hidden");
+              resultEl.textContent = "Payment verified on-chain! Copy your license key above.";
+            } else {
+              resultEl.textContent = (d && (d.message || d.error)) || "Not confirmed yet.";
+            }
+          })
+          .catch(function () { resultEl.textContent = "Network error, please try again."; });
+      }
+
+      verifyTonBtn.addEventListener("click", function () { verifyCrypto("ton"); });
+      verifyTrc20Btn.addEventListener("click", function () { verifyCrypto("trc20"); });
+
       form.addEventListener("submit", function (e) {
         e.preventDefault();
+        var email = document.getElementById("buyerEmail").value.trim();
+        if (!email || !email.includes("@")) {
+          resultEl.textContent = "Please enter a valid email for invoice delivery.";
+          return;
+        }
         resultEl.textContent = "Submitting...";
         fetch("/api/order-request", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             product: selectedProduct,
-            email: document.getElementById("buyerEmail").value.trim(),
+            email: email,
             txHash: document.getElementById("txHash").value.trim(),
-            method: cfg.checkoutUrl ? "card_or_crypto" : "crypto_or_manual"
+            method: "invoice_or_manual"
           })
         })
           .then(function (r) { return r.json(); })
