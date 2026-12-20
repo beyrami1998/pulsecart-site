@@ -26,6 +26,7 @@ module.exports = async (req, res) => {
     const email = String(body.email || "").trim().slice(0, 120);
     const txHash = String(body.txHash || "").trim().slice(0, 120);
     const method = String(body.method || "crypto").slice(0, 30);
+    const product = String(body.product || "PulseCart Pro ($39)").slice(0, 80);
 
     if (!email || !email.includes("@")) {
       return res.status(400).json({ error: "Valid email is required" });
@@ -37,7 +38,8 @@ module.exports = async (req, res) => {
 
     if (botToken && chatId) {
       const text =
-        `💰 <b>New PulseCart Pro Order (${orderId})</b>\n` +
+        `💰 <b>New Pro Order (${orderId})</b>\n` +
+        `📦 Product: <b>${product}</b>\n` +
         `📧 Email: ${email}\n` +
         `💳 Method: ${method}\n` +
         `🔗 Tx/Ref: ${txHash || "Pending"}`;

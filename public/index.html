@@ -90,7 +90,38 @@
               <li>✓ Multi-Admin Fulfillment Routing</li>
               <li>✓ Priority Email &amp; Telegram Support</li>
             </ul>
-            <button type="button" id="openCheckoutBtn" class="btn-primary full">Get PulseCart Pro — $39/yr</button>
+            <button type="button" id="openCheckoutBtn" class="btn-primary full" data-product="PulseCart Pro ($39/yr)" data-payhip="https://payhip.com/b/omJcK">Get PulseCart Pro — $39/yr</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="devtools">
+      <div class="container">
+        <h2>VS Code &amp; Cursor Developer Tools</h2>
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="tier">EnvGuard Pro</div>
+            <div class="price">$19 <span>lifetime</span></div>
+            <p class="muted">Secret Scanner &amp; .env Sync (Open VSX)</p>
+            <ul>
+              <li>✓ AES-256-GCM .env Encryption (.env.enc)</li>
+              <li>✓ Git Pre-Commit Secret Blocker</li>
+              <li>✓ Instant License Key (EG-PRO-XXXX-XXXX)</li>
+            </ul>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="EnvGuard Pro ($19)" data-payhip="https://payhip.com/b/BuGDp">Get EnvGuard Pro — $19</button>
+          </div>
+
+          <div class="price-card">
+            <div class="tier">MockPulse Pro</div>
+            <div class="price">$19 <span>lifetime</span></div>
+            <p class="muted">Instant Local Mock API Server (Open VSX)</p>
+            <ul>
+              <li>✓ Unlimited Mock API Routes from JSON</li>
+              <li>✓ Stateful CRUD (POST / PUT / DELETE)</li>
+              <li>✓ Network Latency Simulation</li>
+            </ul>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="MockPulse Pro ($19)" data-payhip="https://payhip.com/b/I2sOc">Get MockPulse Pro — $19</button>
           </div>
         </div>
       </div>
@@ -100,7 +131,7 @@
   <div class="modal hidden" id="checkoutModal">
     <div class="modal-box">
       <div class="modal-head">
-        <h3>Get PulseCart Pro ($39/year)</h3>
+        <h3 id="modalProductTitle">Get PulseCart Pro ($39/year)</h3>
         <button type="button" id="closeModalBtn" class="close-btn">✕</button>
       </div>
       <div id="externalCheckoutBox" class="hidden" style="margin-bottom:14px;">
@@ -132,7 +163,23 @@
       var closeBtn = document.getElementById("closeModalBtn");
       var form = document.getElementById("orderForm");
       var resultEl = document.getElementById("orderResult");
+      var modalTitleEl = document.getElementById("modalProductTitle");
+      var selectedProduct = "PulseCart Pro ($39/yr)";
       var cfg = {};
+
+      function openProductModal(productName, payhipUrl) {
+        selectedProduct = productName || "PulseCart Pro ($39/yr)";
+        modalTitleEl.textContent = "Get " + selectedProduct;
+        var extLink = document.getElementById("externalCheckoutLink");
+        var extBox = document.getElementById("externalCheckoutBox");
+        var targetUrl = payhipUrl || cfg.checkoutUrl || "";
+        if (targetUrl) {
+          extLink.href = targetUrl;
+          extBox.classList.remove("hidden");
+        }
+        resultEl.textContent = "";
+        modal.classList.remove("hidden");
+      }
 
       fetch("/api/config")
         .then(function (r) { return r.json(); })
@@ -153,7 +200,14 @@
         })
         .catch(function () {});
 
-      openBtn.addEventListener("click", function () { modal.classList.remove("hidden"); });
+      openBtn.addEventListener("click", function () {
+        openProductModal(openBtn.dataset.product, openBtn.dataset.payhip);
+      });
+      document.querySelectorAll(".buy-pro-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openProductModal(btn.dataset.product, btn.dataset.payhip);
+        });
+      });
       closeBtn.addEventListener("click", function () { modal.classList.add("hidden"); });
 
       form.addEventListener("submit", function (e) {
@@ -163,6 +217,7 @@
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
+            product: selectedProduct,
             email: document.getElementById("buyerEmail").value.trim(),
             txHash: document.getElementById("txHash").value.trim(),
             method: cfg.checkoutUrl ? "card_or_crypto" : "crypto_or_manual"
