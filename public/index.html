@@ -140,11 +140,11 @@
       </div>
       <div id="cryptoInfo" class="crypto-box hidden"></div>
       <form id="orderForm">
-        <label>Your Email (for License Key &amp; Pro ZIP)</label>
+        <label>Your Email (for License Key or Card/PayPal Invoice)</label>
         <input type="email" id="buyerEmail" required placeholder="you@yourstore.com" />
-        <label>Transaction Hash / Reference (if paying via Crypto)</label>
-        <input type="text" id="txHash" placeholder="Optional — paste tx hash or Telegram handle" />
-        <button type="submit" class="btn-primary full">Request Pro License</button>
+        <label>TON / GRAM Tx Hash (or leave blank to request a Card/PayPal invoice)</label>
+        <input type="text" id="txHash" placeholder="Optional — paste tx hash or write 'PayPal / Card'" />
+        <button type="submit" class="btn-primary full">Request Pro License / Invoice</button>
       </form>
       <p id="orderResult" class="result-msg"></p>
     </div>
@@ -167,16 +167,9 @@
       var selectedProduct = "PulseCart Pro ($39/yr)";
       var cfg = {};
 
-      function openProductModal(productName, payhipUrl) {
+      function openProductModal(productName) {
         selectedProduct = productName || "PulseCart Pro ($39/yr)";
         modalTitleEl.textContent = "Get " + selectedProduct;
-        var extLink = document.getElementById("externalCheckoutLink");
-        var extBox = document.getElementById("externalCheckoutBox");
-        var targetUrl = payhipUrl || cfg.checkoutUrl || "";
-        if (targetUrl) {
-          extLink.href = targetUrl;
-          extBox.classList.remove("hidden");
-        }
         resultEl.textContent = "";
         modal.classList.remove("hidden");
       }
@@ -185,10 +178,6 @@
         .then(function (r) { return r.json(); })
         .then(function (d) {
           cfg = d || {};
-          if (cfg.checkoutUrl) {
-            document.getElementById("externalCheckoutLink").href = cfg.checkoutUrl;
-            document.getElementById("externalCheckoutBox").classList.remove("hidden");
-          }
           var parts = [];
           if (cfg.usdtAddress) parts.push("<div><strong>USDT (TRC20):</strong> <code>" + cfg.usdtAddress + "</code></div>");
           if (cfg.tonAddress) parts.push("<div><strong>TON / GRAM:</strong> <code>" + cfg.tonAddress + "</code></div>");
@@ -201,11 +190,11 @@
         .catch(function () {});
 
       openBtn.addEventListener("click", function () {
-        openProductModal(openBtn.dataset.product, openBtn.dataset.payhip);
+        openProductModal(openBtn.dataset.product);
       });
       document.querySelectorAll(".buy-pro-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
-          openProductModal(btn.dataset.product, btn.dataset.payhip);
+          openProductModal(btn.dataset.product);
         });
       });
       closeBtn.addEventListener("click", function () { modal.classList.add("hidden"); });
