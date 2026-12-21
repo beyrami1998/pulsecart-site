@@ -15,7 +15,8 @@ const PRODUCTS = {
   tokenpulse: { id: "tokenpulse", name: "TokenPulse Pro ($19)", priceUsd: 19, prefix: "TP-PRO" },
   tonwatch: { id: "tonwatch", name: "TonWatch Browser Pro ($19)", priceUsd: 19, prefix: "TW-PRO" },
   spendguard: { id: "spendguard", name: "SpendGuard AI Pro ($19)", priceUsd: 19, prefix: "SG-PRO" },
-  promptguard: { id: "promptguard", name: "PromptGuard Pro ($19)", priceUsd: 19, prefix: "PG-PRO" }
+  promptguard: { id: "promptguard", name: "PromptGuard Pro ($19)", priceUsd: 19, prefix: "PG-PRO" },
+  typesnap: { id: "typesnap", name: "TypeSnap Pro ($19)", priceUsd: 19, prefix: "TS-PRO" }
 };
 
 let cachedTonPrice = { price: 0, ts: 0 };
