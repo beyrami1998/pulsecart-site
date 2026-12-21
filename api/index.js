@@ -12,7 +12,8 @@ const PRODUCTS = {
   localepulse: { id: "localepulse", name: "LocalePulse Pro ($19)", priceUsd: 19, prefix: "LP-PRO" },
   contextpack: { id: "contextpack", name: "ContextPack AI Pro ($19)", priceUsd: 19, prefix: "CP-PRO" },
   design2tailwind: { id: "design2tailwind", name: "Design2Tailwind Pro ($19)", priceUsd: 19, prefix: "FG-PRO" },
-  tokenpulse: { id: "tokenpulse", name: "TokenPulse Pro ($19)", priceUsd: 19, prefix: "TP-PRO" }
+  tokenpulse: { id: "tokenpulse", name: "TokenPulse Pro ($19)", priceUsd: 19, prefix: "TP-PRO" },
+  tonwatch: { id: "tonwatch", name: "TonWatch Browser Pro ($19)", priceUsd: 19, prefix: "TW-PRO" }
 };
 
 let cachedTonPrice = { price: 0, ts: 0 };
