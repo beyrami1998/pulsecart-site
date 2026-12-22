@@ -5,20 +5,27 @@ const DEFAULT_USDT_ADDRESS = "TCUrjstQdcM1KrZtg9txiYSW8giJ6LTg8Q";
 const USDT_TRC20_CONTRACT = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
 
 const PRODUCTS = {
-  pulsecart: { id: "pulsecart", name: "PulseCart Pro ($39/yr)", priceUsd: 39, prefix: "PC-PRO" },
-  tonpay: { id: "tonpay", name: "TonPay Pro ($29)", priceUsd: 29, prefix: "TON-PRO" },
-  envguard: { id: "envguard", name: "EnvGuard Pro ($19)", priceUsd: 19, prefix: "EG-PRO" },
-  mockpulse: { id: "mockpulse", name: "MockPulse Pro ($19)", priceUsd: 19, prefix: "MP-PRO" },
-  localepulse: { id: "localepulse", name: "LocalePulse Pro ($19)", priceUsd: 19, prefix: "LP-PRO" },
-  contextpack: { id: "contextpack", name: "ContextPack AI Pro ($19)", priceUsd: 19, prefix: "CP-PRO" },
-  design2tailwind: { id: "design2tailwind", name: "Design2Tailwind Pro ($19)", priceUsd: 19, prefix: "FG-PRO" },
-  tokenpulse: { id: "tokenpulse", name: "TokenPulse Pro ($19)", priceUsd: 19, prefix: "TP-PRO" },
-  tonwatch: { id: "tonwatch", name: "TonWatch Browser Pro ($19)", priceUsd: 19, prefix: "TW-PRO" },
-  spendguard: { id: "spendguard", name: "SpendGuard AI Pro ($19)", priceUsd: 19, prefix: "SG-PRO" },
-  promptguard: { id: "promptguard", name: "PromptGuard Pro ($19)", priceUsd: 19, prefix: "PG-PRO" },
-  typesnap: { id: "typesnap", name: "TypeSnap Pro ($19)", priceUsd: 19, prefix: "TS-PRO" },
-  web3guard: { id: "web3guard", name: "Web3Guard Pro ($19)", priceUsd: 19, prefix: "W3-PRO" },
-  prettyexport: { id: "prettyexport", name: "PrettyExport Pro ($19)", priceUsd: 19, prefix: "PE-PRO" }
+  pulsecart: { id: "pulsecart", name: "PulseCart Pro ($14.90/yr — New Year Sale)", priceUsd: 14.9, prefix: "PC-PRO" },
+  tonpay: { id: "tonpay", name: "TonPay Pro ($9.90 — New Year Sale)", priceUsd: 9.9, prefix: "TON-PRO" },
+  secbundle: {
+    id: "secbundle",
+    name: "New Year Web3 & Dev Security Bundle (3 Pro Keys)",
+    priceUsd: 14.9,
+    prefix: "BUNDLE",
+    bundlePrefixes: ["EG-PRO", "W3-PRO", "SG-PRO"]
+  },
+  envguard: { id: "envguard", name: "EnvGuard Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "EG-PRO" },
+  mockpulse: { id: "mockpulse", name: "MockPulse Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "MP-PRO" },
+  localepulse: { id: "localepulse", name: "LocalePulse Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "LP-PRO" },
+  contextpack: { id: "contextpack", name: "ContextPack AI Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "CP-PRO" },
+  design2tailwind: { id: "design2tailwind", name: "Design2Tailwind Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "FG-PRO" },
+  tokenpulse: { id: "tokenpulse", name: "TokenPulse Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "TP-PRO" },
+  tonwatch: { id: "tonwatch", name: "TonWatch Browser Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "TW-PRO" },
+  spendguard: { id: "spendguard", name: "SpendGuard AI Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "SG-PRO" },
+  promptguard: { id: "promptguard", name: "PromptGuard Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "PG-PRO" },
+  typesnap: { id: "typesnap", name: "TypeSnap Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "TS-PRO" },
+  web3guard: { id: "web3guard", name: "Web3Guard Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "W3-PRO" },
+  prettyexport: { id: "prettyexport", name: "PrettyExport Pro ($7.90 — New Year Sale)", priceUsd: 7.9, prefix: "PE-PRO" }
 };
 
 let cachedTonPrice = { price: 0, ts: 0 };
@@ -49,6 +56,13 @@ function generateLicenseKey(prefix, seed) {
   return `${prefix}-${hash.slice(0, 4)}-${hash.slice(4, 8)}`;
 }
 
+function issueLicenseForProduct(product, seed) {
+  if (Array.isArray(product.bundlePrefixes) && product.bundlePrefixes.length > 0) {
+    return product.bundlePrefixes.map((p) => generateLicenseKey(p, seed)).join(" | ");
+  }
+  return generateLicenseKey(product.prefix, seed);
+}
+
 function notifyTelegram(text) {
   const botToken = (process.env.ADMIN_BOT_TOKEN || "").trim();
   const chatId = (process.env.ADMIN_CHAT_ID || "").trim();
@@ -67,7 +81,7 @@ module.exports = async (req, res) => {
   if (req.method === "GET" && route === "/config") {
     const tonPriceUsd = await getTonPriceUsd();
     return res.status(200).json({
-      priceUsd: 39,
+      priceUsd: 14.9,
       tonPriceUsd,
       checkoutUrl: (process.env.CHECKOUT_URL || "").trim(),
       usdtAddress: (process.env.USDT_ADDRESS || DEFAULT_USDT_ADDRESS).trim(),
@@ -136,7 +150,7 @@ module.exports = async (req, res) => {
         }
 
         const verifiedHash = (matched.transaction_id && matched.transaction_id.hash) || memo;
-        const licenseKey = generateLicenseKey(product.prefix, "ton:" + verifiedHash);
+        const licenseKey = issueLicenseForProduct(product, "ton:" + verifiedHash);
 
         notifyTelegram(
           `✅ <b>AUTO-VERIFIED TON SALE!</b>\n` +
@@ -186,7 +200,7 @@ module.exports = async (req, res) => {
           });
         }
 
-        const licenseKey = generateLicenseKey(product.prefix, "trc20:" + matched.transaction_id);
+        const licenseKey = issueLicenseForProduct(product, "trc20:" + matched.transaction_id);
 
         notifyTelegram(
           `✅ <b>AUTO-VERIFIED USDT (TRC20) SALE!</b>\n` +
