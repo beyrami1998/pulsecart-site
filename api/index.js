@@ -25,7 +25,10 @@ const PRODUCTS = {
   promptguard: { id: "promptguard", name: "PromptGuard Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "PG-PRO" },
   typesnap: { id: "typesnap", name: "TypeSnap Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "TS-PRO" },
   web3guard: { id: "web3guard", name: "Web3Guard Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "W3-PRO" },
-  prettyexport: { id: "prettyexport", name: "PrettyExport Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "PE-PRO" }
+  prettyexport: { id: "prettyexport", name: "PrettyExport Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "PE-PRO" },
+  svc_audit: { id: "svc_audit", name: "Done-For-You Pre-Launch Security & AI Cost Audit (48h)", priceUsd: 49, prefix: "SVC-AUD" },
+  svc_checkout: { id: "svc_checkout", name: "Done-For-You TON / USDT Checkout Setup", priceUsd: 99, prefix: "SVC-PAY" },
+  svc_tma: { id: "svc_tma", name: "Done-For-You Telegram Mini App MVP + Stars / TON", priceUsd: 199, prefix: "SVC-TMA" }
 };
 
 let cachedTonPrice = { price: 0, ts: 0 };
