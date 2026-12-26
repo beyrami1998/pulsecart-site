@@ -94,7 +94,7 @@ module.exports = async (req, res) => {
   if (req.method === "POST" && route === "/verify-license") {
     const body = req.body || {};
     const key = String(body.licenseKey || "").trim().toUpperCase();
-    const match = key.match(/^([A-Z]+-PRO)-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
+    const match = key.match(/^([A-Z0-9]+-PRO)-[A-Z0-9]{4}-[A-Z0-9]{4}$/);
     const validPrefixes = Object.values(PRODUCTS).map((p) => p.prefix);
     const valid = Boolean(match && validPrefixes.includes(match[1]));
     return res.status(200).json({ valid, plan: valid ? "pro" : "free" });
