@@ -5,27 +5,27 @@ const DEFAULT_USDT_ADDRESS = "TCUrjstQdcM1KrZtg9txiYSW8giJ6LTg8Q";
 const USDT_TRC20_CONTRACT = "TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t";
 
 const PRODUCTS = {
-  pulsecart: { id: "pulsecart", name: "PulseCart Pro ($4.90/yr — New Year Sale)", priceUsd: 4.9, prefix: "PC-PRO" },
-  tonpay: { id: "tonpay", name: "TonPay Pro ($4.90 — New Year Sale)", priceUsd: 4.9, prefix: "TON-PRO" },
+  pulsecart: { id: "pulsecart", name: "PulseCart Pro ($2.90/yr — 92% OFF)", priceUsd: 2.9, prefix: "PC-PRO" },
+  tonpay: { id: "tonpay", name: "TonPay Pro ($2.90 — 90% OFF)", priceUsd: 2.9, prefix: "TON-PRO" },
   secbundle: {
     id: "secbundle",
-    name: "New Year Web3 & Dev Security Bundle (3 Pro Keys)",
-    priceUsd: 6.9,
+    name: "New Year Web3 & Dev Security Bundle (3 Pro Keys — 91% OFF)",
+    priceUsd: 4.9,
     prefix: "BUNDLE",
     bundlePrefixes: ["EG-PRO", "W3-PRO", "SG-PRO"]
   },
-  envguard: { id: "envguard", name: "EnvGuard Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "EG-PRO" },
-  mockpulse: { id: "mockpulse", name: "MockPulse Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "MP-PRO" },
-  localepulse: { id: "localepulse", name: "LocalePulse Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "LP-PRO" },
-  contextpack: { id: "contextpack", name: "ContextPack AI Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "CP-PRO" },
-  design2tailwind: { id: "design2tailwind", name: "Design2Tailwind Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "FG-PRO" },
-  tokenpulse: { id: "tokenpulse", name: "TokenPulse Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "TP-PRO" },
-  tonwatch: { id: "tonwatch", name: "TonWatch Browser Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "TW-PRO" },
-  spendguard: { id: "spendguard", name: "SpendGuard AI Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "SG-PRO" },
-  promptguard: { id: "promptguard", name: "PromptGuard Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "PG-PRO" },
-  typesnap: { id: "typesnap", name: "TypeSnap Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "TS-PRO" },
-  web3guard: { id: "web3guard", name: "Web3Guard Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "W3-PRO" },
-  prettyexport: { id: "prettyexport", name: "PrettyExport Pro ($2.90 — New Year Sale)", priceUsd: 2.9, prefix: "PE-PRO" }
+  envguard: { id: "envguard", name: "EnvGuard Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "EG-PRO" },
+  mockpulse: { id: "mockpulse", name: "MockPulse Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "MP-PRO" },
+  localepulse: { id: "localepulse", name: "LocalePulse Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "LP-PRO" },
+  contextpack: { id: "contextpack", name: "ContextPack AI Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "CP-PRO" },
+  design2tailwind: { id: "design2tailwind", name: "Design2Tailwind Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "FG-PRO" },
+  tokenpulse: { id: "tokenpulse", name: "TokenPulse Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "TP-PRO" },
+  tonwatch: { id: "tonwatch", name: "TonWatch Browser Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "TW-PRO" },
+  spendguard: { id: "spendguard", name: "SpendGuard AI Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "SG-PRO" },
+  promptguard: { id: "promptguard", name: "PromptGuard Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "PG-PRO" },
+  typesnap: { id: "typesnap", name: "TypeSnap Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "TS-PRO" },
+  web3guard: { id: "web3guard", name: "Web3Guard Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "W3-PRO" },
+  prettyexport: { id: "prettyexport", name: "PrettyExport Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "PE-PRO" }
 };
 
 let cachedTonPrice = { price: 0, ts: 0 };
