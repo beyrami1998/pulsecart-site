@@ -28,7 +28,9 @@ const PRODUCTS = {
   prettyexport: { id: "prettyexport", name: "PrettyExport Pro ($1.90 — 90% OFF)", priceUsd: 1.9, prefix: "PE-PRO" },
   svc_audit: { id: "svc_audit", name: "Done-For-You Pre-Launch Security & AI Cost Audit (48h)", priceUsd: 49, prefix: "SVC-AUD" },
   svc_checkout: { id: "svc_checkout", name: "Done-For-You TON / USDT Checkout Setup", priceUsd: 99, prefix: "SVC-PAY" },
-  svc_tma: { id: "svc_tma", name: "Done-For-You Telegram Mini App MVP + Stars / TON", priceUsd: 199, prefix: "SVC-TMA" }
+  svc_tma: { id: "svc_tma", name: "Done-For-You Telegram Mini App MVP + Stars / TON", priceUsd: 199, prefix: "SVC-TMA" },
+  spon_single: { id: "spon_single", name: "Extension Sponsorship — 1 Tool (30 Days)", priceUsd: 99, prefix: "SPN-ONE" },
+  spon_suite: { id: "spon_suite", name: "Full Suite Sponsorship — All 7 Extensions (30 Days)", priceUsd: 199, prefix: "SPN-ALL" }
 };
 
 let cachedTonPrice = { price: 0, ts: 0 };
