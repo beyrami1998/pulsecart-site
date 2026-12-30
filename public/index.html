@@ -98,7 +98,7 @@
               <li>✓ Multi-Admin Fulfillment Routing</li>
               <li>✓ Priority Email &amp; Telegram Support</li>
             </ul>
-            <button type="button" id="openCheckoutBtn" class="btn-primary full" data-product="PulseCart Pro ($2.90/yr — New Year Sale)" data-product-id="pulsecart" data-price="2.9" data-payhip="https://payhip.com/b/omJcK">Get PulseCart Pro — $2.90/yr</button>
+            <button type="button" id="openCheckoutBtn" class="btn-primary full" data-product="PulseCart Pro ($2.90/yr — New Year Sale)" data-product-id="pulsecart" data-price="2.9">Get PulseCart Pro — $2.90/yr</button>
           </div>
         </div>
       </div>
@@ -154,7 +154,7 @@
               <li>✓ Git Pre-Commit Secret Blocker</li>
               <li>✓ Instant License Key (EG-PRO-XXXX-XXXX)</li>
             </ul>
-            <button type="button" class="btn-primary full buy-pro-btn" data-product="EnvGuard Pro ($1.90 — New Year Sale)" data-product-id="envguard" data-price="1.9" data-payhip="https://payhip.com/b/BuGDp">Get EnvGuard Pro — $1.90</button>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="EnvGuard Pro ($1.90 — New Year Sale)" data-product-id="envguard" data-price="1.9">Get EnvGuard Pro — $1.90</button>
           </div>
 
           <div class="price-card">
@@ -167,7 +167,7 @@
               <li>✓ Stateful CRUD (POST / PUT / DELETE)</li>
               <li>✓ Network Latency Simulation</li>
             </ul>
-            <button type="button" class="btn-primary full buy-pro-btn" data-product="MockPulse Pro ($1.90 — New Year Sale)" data-product-id="mockpulse" data-price="1.9" data-payhip="https://payhip.com/b/I2sOc">Get MockPulse Pro — $1.90</button>
+            <button type="button" class="btn-primary full buy-pro-btn" data-product="MockPulse Pro ($1.90 — New Year Sale)" data-product-id="mockpulse" data-price="1.9">Get MockPulse Pro — $1.90</button>
           </div>
 
           <div class="price-card">
@@ -399,8 +399,8 @@
         <button type="button" id="closeModalBtn" class="close-btn">✕</button>
       </div>
       <div id="externalCheckoutBox" class="hidden" style="margin-bottom:14px;">
-        <a id="externalCheckoutLink" href="#" target="_blank" rel="noopener" class="btn-primary full">💳 Pay with Card / PayPal</a>
-        <div class="divider">or pay with Crypto (USDT / TON)</div>
+        <a id="externalCheckoutLink" href="#" target="_blank" rel="noopener" class="btn-primary full">💎 Pay Directly with Crypto</a>
+        <div class="divider">Instant Auto-Verify (TON / USDT TRC20)</div>
       </div>
       <div id="cryptoInfo" class="crypto-box hidden"></div>
       <div id="tonInstantBox" class="crypto-box" style="margin-bottom:14px;">
@@ -413,13 +413,13 @@
         </div>
       </div>
       <form id="orderForm">
-        <label>Your Email (Optional for TON, required for TRC20 / Card Invoice)</label>
+        <label>Your Email (Optional for TON — required for TRC20 / Custom Order)</label>
         <input type="email" id="buyerEmail" placeholder="you@yourstore.com" />
-        <label>USDT (TRC20) Tx Hash — or leave blank to request Card/PayPal invoice</label>
-        <input type="text" id="txHash" placeholder="Paste TRC20 tx hash for instant key, or write 'PayPal / Card'" />
+        <label>USDT (TRC20) Tx Hash — or leave blank to request a direct crypto quote</label>
+        <input type="text" id="txHash" placeholder="Paste TRC20 tx hash for instant key (0% fee, auto-verified)" />
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" id="verifyTrc20Btn" class="btn-primary" style="flex:1;">Verify USDT (TRC20)</button>
-          <button type="submit" class="btn-secondary" style="flex:1;">Request Email Invoice</button>
+          <button type="submit" class="btn-secondary" style="flex:1;">Send Custom Inquiry</button>
         </div>
       </form>
       <div id="licenseKeyBox" class="crypto-box hidden" style="margin-top:12px;border-color:#16a34a;background:#f0fdf4;">
