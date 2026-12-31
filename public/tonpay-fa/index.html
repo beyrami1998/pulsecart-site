@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>افزونه درگاه پرداخت ارز دیجیتال تن‌پی پرو | پلاگین TonPay Pro</title>
+  <style>
+    :root {
+      --bg: #07131f;
+      --card: #0e1f30;
+      --card-2: #12283d;
+      --accent: #0ea5e9;
+      --teal: #14b8a6;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Vazirmatn", Tahoma, system-ui, sans-serif; background: radial-gradient(circle at 80% 0%, #0c3b5e 0%, var(--bg) 52%); color: var(--text); line-height: 1.85; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(7,19,31,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; }
+    .brand-dot { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--teal)); display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: #fff; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 12px; font-weight: 700; font-size: 14.5px; transition: .15s; cursor: pointer; border: none; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--teal)); color: #fff; box-shadow: 0 10px 28px rgba(14,165,233,.28); }
+    .btn-primary:hover { transform: translateY(-1px); opacity: .95; }
+    .btn-ghost { background: rgba(255,255,255,.06); border: 1px solid var(--border); color: #fff; }
+
+    .hero { padding: 72px 0 54px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; padding: 48px 0 36px; } .nav-links { display: none; } }
+    .pill { display: inline-block; background: rgba(20,184,166,.16); border: 1px solid rgba(20,184,166,.4); color: #5eead4; font-size: 13px; font-weight: 700; padding: 5px 14px; border-radius: 999px; margin-bottom: 18px; }
+    h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.32; font-weight: 900; margin-bottom: 16px; }
+    .grad { background: linear-gradient(90deg, #38bdf8, #2dd4bf); -webkit-background-clip: text; color: transparent; }
+    .hero p { color: var(--muted); font-size: 16.5px; margin-bottom: 26px; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .mock-card { background: linear-gradient(160deg, var(--card-2), var(--card)); border: 1px solid var(--border); border-radius: 20px; padding: 26px; box-shadow: 0 28px 60px rgba(0,0,0,.4); }
+    .mock-head { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .mock-badge { background: rgba(34,197,94,.16); color: #4ade80; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .mock-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed rgba(148,163,184,.15); font-size: 14px; }
+    .mock-row span:first-child { color: var(--muted); }
+    .mock-amount { font-size: 26px; font-weight: 900; color: #38bdf8; text-align: center; padding: 16px 0 8px; }
+    .mock-sub { text-align: center; color: var(--muted); font-size: 12.5px; margin-bottom: 14px; }
+
+    section { padding: 54px 0; }
+    .sec-title { text-align: center; margin-bottom: 34px; }
+    .sec-title h2 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .sec-title p { color: var(--muted); font-size: 15px; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .feat { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .feat-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(14,165,233,.14); border: 1px solid rgba(56,189,248,.3); display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 14px; }
+    .feat h3 { font-size: 17px; margin-bottom: 8px; }
+    .feat p { font-size: 14px; color: var(--muted); }
+
+    .ui-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .ui-frame { background: #fff; color: #0f172a; border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,.15); }
+    .ui-bar { background: #f1f5f9; padding: 10px 16px; font-size: 12.5px; font-weight: 700; color: #334155; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #e2e8f0; }
+    .ui-body { padding: 20px; font-size: 13.5px; }
+    .ui-input { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 9px 12px; margin: 6px 0 12px; font-family: Consolas, monospace; font-size: 12px; direction: ltr; color: #0f172a; }
+    .ui-label { font-weight: 700; font-size: 12.5px; color: #334155; }
+
+    .faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; }
+    summary { font-weight: 700; font-size: 15.5px; cursor: pointer; list-style: none; }
+    details p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+    footer { border-top: 1px solid var(--border); padding: 40px 0 48px; margin-top: 32px; }
+    .foot-box { background: linear-gradient(135deg, rgba(14,165,233,.14), rgba(20,184,166,.12)); border: 1px solid rgba(56,189,248,.3); border-radius: 20px; padding: 34px; text-align: center; margin-bottom: 24px; }
+    .foot-meta { text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="brand-dot">TP</div>
+        <span>تن‌پی پرو | TonPay Pro</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">ویژگی‌ها</a>
+        <a href="#preview">محیط افزونه</a>
+        <a href="#requirements">پیش‌نیازها</a>
+        <a href="#faq">سوالات متداول</a>
+      </nav>
+      <a class="btn btn-primary" href="https://www.zhaket.com/store/web/nexaapps" target="_blank" rel="noopener">خرید از ژاکت</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">پرداخت مستقیم کیف‌پول به کیف‌پول • ۰٪ کارمزد • سازگار با HPOS</div>
+        <h1>درگاه پرداخت مستقیم <span class="grad">TON و تتر (USDT TRC20)</span> برای ووکامرس</h1>
+        <p>بدون واسطه، بدون نیاز به سرور خارجی و بدون کارمزد اضافه! مشتریان سفارش خود را مستقیم به کیف پول شخصی TON یا TRON شما پرداخت می‌کنند و افزونه تراکنش را به‌صورت خودکار روی بلاک‌چین تأیید می‌کند.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://www.zhaket.com/store/web/nexaapps" target="_blank" rel="noopener">خرید و دریافت از ژاکت</a>
+          <a class="btn btn-ghost" href="#preview">مشاهده محیط افزونه</a>
+        </div>
+      </div>
+
+      <div class="mock-card">
+        <div class="mock-head">
+          <strong>پیش‌نمایش تسویه‌حساب مشتری</strong>
+          <span class="mock-badge">تأیید آنچین فعال</span>
+        </div>
+        <div class="mock-row"><span>شماره سفارش</span><strong>#4821</strong></div>
+        <div class="mock-row"><span>روش پرداخت</span><strong>USDT (TRC20) / TON</strong></div>
+        <div class="mock-row"><span>تخفیف پرداخت کریپتو</span><strong style="color:#4ade80;">۵٪-</strong></div>
+        <div class="mock-row"><span>نوع تسویه</span><strong>مستقیم به کیف پول فروشنده</strong></div>
+        <div class="mock-amount">18.4235 USDT</div>
+        <div class="mock-sub">مبلغ دقیق چهاررقمی برای تطبیق خودکار تراکنش در TronGrid</div>
+        <a class="btn btn-primary" style="width:100%;" href="https://www.zhaket.com/store/web/nexaapps" target="_blank" rel="noopener">باز کردن در Tonkeeper / بررسی تراکنش</a>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-title">
+        <h2>ویژگی‌های کلیدی تن‌پی پرو</h2>
+        <p>طراحی‌شده برای فروشگاه‌های ایرانی و بین‌المللی که پرداخت مستقیم ارز دیجیتال می‌خواهند</p>
+      </div>
+      <div class="grid-3">
+        <div class="feat"><div class="feat-icon">⚡</div><h3>تأیید خودکار روی شبکه TON</h3><p>اتصال مستقیم از هاست فروشگاه به API عمومی TonCenter و بررسی آنی تراکنش با پشتیبانی از Mainnet و Testnet.</p></div>
+        <div class="feat"><div class="feat-icon">💵</div><h3>درگاه مستقیم USDT (TRC20)</h3><p>تولید مبلغ دقیق ۴ رقمی منحصربه‌فرد برای هر سفارش و تأیید خودکار تراکنش از طریق API عمومی TronGrid.</p></div>
+        <div class="feat"><div class="feat-icon">🏷️</div><h3>تخفیف خودکار پرداخت کریپتو</h3><p>تشویق مشتری به پرداخت سریع‌تر با اعمال درصد تخفیف دلخواه روی سفارش‌های رمزارزی در صفحه تسویه‌حساب.</p></div>
+        <div class="feat"><div class="feat-icon">📲</div><h3>اعلان آنی پرداخت در تلگرام</h3><p>ارسال فوری شماره سفارش، مبلغ و نوع ارز به ربات تلگرام مدیر فروشگاه با استفاده از توکن و Chat ID شخصی.</p></div>
+        <div class="feat"><div class="feat-icon">🔒</div><h3>صفر واسطه و صفر کلید خصوصی</h3><p>هیچ سرور واسط شخصی در میان نیست؛ هیچ کلید خصوصی یا عبارت بازیابی ذخیره نمی‌شود و وجوه مستقیم به کیف پول شما می‌رسد.</p></div>
+        <div class="feat"><div class="feat-icon">🧩</div><h3>راست‌چین، فارسی و سازگار با HPOS</h3><p>پشتیبانی از نرخ تتر به تومان برای فروشگاه‌های ایرانی، دیپ‌لینک Tonkeeper و سازگاری کامل با سیستم سفارش جدید ووکامرس.</p></div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="sec-title">
+        <h2>نمایی از محیط تنظیمات افزونه در پیشخوان ووکامرس</h2>
+        <p>راه‌اندازی ساده در کمتر از ۳ دقیقه بدون نیاز به کدنویسی</p>
+      </div>
+      <div class="ui-grid">
+        <div class="ui-frame">
+          <div class="ui-bar"><span>ووکامرس ← پیکربندی ← پرداخت‌ها ← TonPay (TON)</span><span>فعال ✓</span></div>
+          <div class="ui-body">
+            <div class="ui-label">آدرس کیف پول TON فروشنده</div>
+            <div class="ui-input">UQxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div>
+            <div class="ui-label">شبکه</div>
+            <div class="ui-input">Mainnet (toncenter.com)</div>
+            <div class="ui-label">درصد تخفیف پرداخت کریپتو (%)</div>
+            <div class="ui-input">5</div>
+          </div>
+        </div>
+        <div class="ui-frame">
+          <div class="ui-bar"><span>ووکامرس ← TonPay فارسی (USDT TRC20 &amp; تلگرام)</span><span>HPOS ✓</span></div>
+          <div class="ui-body">
+            <div class="ui-label">آدرس کیف پول TRON (TRC20)</div>
+            <div class="ui-input">Txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx</div>
+            <div class="ui-label">نرخ تبدیل ۱ تتر به تومان (اختیاری)</div>
+            <div class="ui-input">295000</div>
+            <div class="ui-label">توکن ربات تلگرام / Chat ID</div>
+            <div class="ui-input">اختیاری — برای دریافت اعلان آنی پرداخت</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="requirements">
+      <div class="sec-title"><h2>پیش‌نیازهای فنی و سازگاری</h2></div>
+      <div class="grid-3">
+        <div class="feat"><h3>وردپرس و ووکامرس</h3><p>وردپرس ۶.۰ به بالا و ووکامرس ۷.۰ به بالا (سازگار با HPOS).</p></div>
+        <div class="feat"><h3>نسخه PHP و SSL</h3><p>PHP 7.4 یا بالاتر (پیشنهاد ۸.۱+) و گواهی فعال HTTPS روی دامنه.</p></div>
+        <div class="feat"><h3>منابع ارتباطی عمومی</h3><p>TonCenter، TronGrid، CoinGecko و Telegram Bot API (بدون سرور واسط).</p></div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-title"><h2>سوالات متداول</h2></div>
+      <div class="faq">
+        <details open><summary>آیا وجوه پرداختی از سرور واسط شما عبور می‌کند؟</summary><p>خیر. مبالغ پرداختی مستقیماً از کیف پول مشتری به کیف پول شخصی TON یا TRON شما واریز می‌شود و بررسی تراکنش هم مستقیماً از هاست شما با APIهای رسمی عمومی بلاک‌چین انجام می‌گیرد.</p></details>
+        <details><summary>آیا با فروشگاه‌های تومانی و ریالی کار می‌کند؟</summary><p>بله. در بخش تنظیمات می‌توانید نرخ تبدیل ۱ تتر به تومان را وارد کنید تا مبلغ دقیق به تتر یا تون محاسبه و در تسویه‌حساب نمایش داده شود.</p></details>
+        <details><summary>آیا نیاز به ثبت کلید خصوصی (Private Key) یا Seed Phrase دارد؟</summary><p>به‌هیچ‌وجه. افزونه فقط به آدرس عمومی کیف پول شما برای دریافت وجه و بررسی تراکنش‌های ورودی نیاز دارد.</p></details>
+        <details><summary>تطبیق سفارش‌های هم‌زمان تتر (USDT TRC20) چطور انجام می‌شود؟</summary><p>افزونه برای هر سفارش یک پسوند چهاررقمی منحصربه‌فرد به مبلغ تتر اضافه می‌کند تا تراکنش هر مشتری بدون اشتباه شناسایی و سفارش تکمیل شود.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div class="foot-box">
+      <h2 style="margin-bottom:10px;">آماده فعال‌سازی پرداخت مستقیم TON و تتر روی فروشگاهت هستی؟</h2>
+      <p style="color:var(--muted);margin-bottom:20px;">بدون کارمزد اضافه، با راهنمای نصب فارسی و سازگاری کامل با ووکامرس.</p>
+      <a class="btn btn-primary" href="https://www.zhaket.com/store/web/nexaapps" target="_blank" rel="noopener">خرید افزونه تن‌پی پرو از ژاکت</a>
+    </div>
+    <p class="foot-meta">توسعه‌یافته توسط <strong>NexaApps</strong> • عرضه رسمی از طریق مارکت ژاکت</p>
+  </footer>
+</body>
+</html>
+
